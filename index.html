@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zime Settings — Mobile Recording Setup Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#e2e5e9;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:32px 20px 60px;
+  gap:32px;
+  flex-wrap:wrap;
+  min-height:100vh;
+}
+
+/* ── DESIGN TOKENS ── */
+:root{
+  --coral:#FF7F50;--coral-l:#FFF1EC;--coral-b:#FDDACB;
+  --oxford:#334A52;--surf:#f5f7f8;--card:#ffffff;--bdr:#e2eaed;
+  --txt:#1a2a30;--txt2:#4a6570;--txt3:#8aa0a8;
+  --gbg:#e8f7ee;--gt:#1a7a40;--gd:#22c55e;
+  --rbg:#fdecea;--rt:#c0392b;--rd:#e74c3c;
+  --ambg:#fff3e0;--amt:#92620a;--ambd:#f5d28a;
+}
+
+/* ── PHONE SHELL ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center}
+.phone{
+  width:390px;
+  background:var(--surf);
+  border-radius:44px;
+  overflow:hidden;
+  box-shadow:0 28px 80px rgba(0,0,0,.22),0 0 0 10px #1a1a1a,0 0 0 12px #333;
+  max-height:820px;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.phone::-webkit-scrollbar{display:none}
+
+.notch-bar{
+  background:#1a1a1a;
+  height:36px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.notch-pill{
+  width:110px;height:26px;
+  background:#1a1a1a;
+  border-radius:0 0 18px 18px;
+}
+
+/* ── PAGE HEADER ── */
+.page-header{padding:18px 16px 10px}
+.page-title{font-size:20px;font-weight:600;color:var(--txt);margin-bottom:4px}
+.page-sub{font-size:12px;color:var(--txt2);line-height:1.5}
+
+/* ── TAB BAR — FIX 1 ── */
+.tabbar-wrap{
+  position:relative;
+  border-bottom:1px solid var(--bdr);
+  background:#fff;
+}
+.tabbar{
+  display:flex;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  padding:0 16px;
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{
+  flex-shrink:0;
+  white-space:nowrap;
+  padding:10px 14px;
+  font-size:13px;font-weight:500;color:var(--txt2);
+  border-bottom:2px solid transparent;
+  display:flex;align-items:center;gap:5px;
+  background:#fff;
+  cursor:pointer;
+}
+.tab.active{color:var(--coral);border-bottom-color:var(--coral)}
+.tab-dot{
+  width:5px;height:5px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.tab-dot.g{background:var(--gd)}
+.tab-dot.r{background:var(--rd)}
+.tabbar-fade{
+  position:absolute;right:0;top:0;bottom:0;
+  width:52px;
+  background:linear-gradient(to right,transparent,#ffffff 85%);
+  pointer-events:none;
+}
+
+/* ── CONTENT AREA ── */
+.content{padding:14px 14px 0}
+
+/* ── CARD ── */
+.card{
+  background:#fff;
+  border:1px solid var(--bdr);
+  border-radius:12px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.card.dimmed{opacity:0.42;pointer-events:none}
+.card-inner{padding:14px 16px}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:500;
+  padding:3px 8px;border-radius:20px;
+}
+.badge-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.badge.g{background:var(--gbg);color:var(--gt)}
+.badge.g .badge-dot{background:var(--gd)}
+.badge.r{background:var(--rbg);color:var(--rt)}
+.badge.r .badge-dot{background:var(--rd)}
+
+/* ── TOGGLE ── */
+.tog{
+  position:relative;border-radius:20px;cursor:pointer;flex-shrink:0;
+  transition:background 0.12s;
+}
+.tog.sm{width:36px;height:20px}
+.tog.xs{width:28px;height:16px}
+.tog.on{background:var(--coral)}
+.tog.off{background:#d1d5db}
+.tog-knob{
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+  top:2px;
+  transition:left 0.12s;
+}
+.tog.sm .tog-knob{width:16px;height:16px}
+.tog.sm.on .tog-knob{left:18px}
+.tog.sm.off .tog-knob{left:2px}
+.tog.xs .tog-knob{width:12px;height:12px}
+.tog.xs.on .tog-knob{left:14px}
+.tog.xs.off .tog-knob{left:2px}
+
+/* ── CALENDAR CARD ── */
+.cal-logo-tile{
+  width:32px;height:32px;
+  background:#fff;
+  border:1px solid var(--bdr);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:#4285f4;
+  flex-shrink:0;
+}
+.cal-disc-row1{display:flex;flex-direction:row;gap:10px;margin-bottom:12px;align-items:flex-start}
+.cal-disc-text-title{font-size:14px;font-weight:500;color:var(--txt);margin-bottom:3px}
+.cal-disc-text-sub{font-size:12px;color:var(--txt2);line-height:1.5}
+.btn-primary{
+  width:100%;background:var(--coral);color:#fff;
+  border:none;border-radius:8px;
+  padding:12px 16px;font-size:13px;font-weight:500;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;
+}
+.cal-conn-head{
+  display:flex;flex-direction:row;
+  justify-content:space-between;align-items:center;
+  gap:8px;margin-bottom:10px;
+}
+.cal-conn-left{display:flex;align-items:center;gap:7px}
+.cal-conn-title{font-size:14px;font-weight:500;color:var(--txt)}
+.btn-disconnect{
+  background:#fff;color:#c0392b;
+  border:1px solid #fecaca;
+  border-radius:7px;padding:5px 11px;
+  font-size:11px;font-weight:500;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.cal-email-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--txt2)}
+.cal-email-sync{color:var(--txt3)}
+
+/* ── CALL RECORDING CARD — FIX 4,5 ── */
+.inline-lock{
+  background:#f8f9fa;border:1px solid var(--bdr);border-radius:8px;
+  padding:9px 12px;
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:12px;
+  font-size:12px;color:var(--txt2);
+}
+.rec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:nowrap;gap:8px;margin-bottom:8px;
+}
+.rec-title-grp{
+  display:flex;align-items:center;gap:7px;
+  min-width:0;flex-shrink:1;
+}
+.rec-title{font-size:14px;font-weight:500;color:var(--txt);white-space:nowrap}
+.status-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:600;
+  padding:2px 7px;border-radius:10px;white-space:nowrap;
+}
+.status-pill.e{background:var(--gbg);color:var(--gt)}
+.status-pill.n{background:var(--rbg);color:var(--rt)}
+.rec-toggle-grp{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.tog-label{font-size:12px;color:var(--txt2)}
+.chevron{font-size:12px;color:var(--txt3)}
+.rec-desc{font-size:12px;color:var(--txt2);line-height:1.6;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--bdr)}
+.warn-bar{
+  background:#fefce8;border:1px solid #fde68a;border-radius:7px;
+  padding:9px 12px;font-size:12px;color:#854d0e;line-height:1.45;
+  margin-bottom:12px;
+}
+.grp-label{font-size:10px;font-weight:600;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.chk-box{
+  width:15px;height:15px;
+  border:1.5px solid var(--bdr);border-radius:3px;
+  flex-shrink:0;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:#fff;
+}
+.chk-box.checked{background:var(--coral);border-color:var(--coral)}
+.chk-text-title{font-size:13px;font-weight:500;color:var(--txt);line-height:1.35}
+.chk-text-desc{font-size:11px;color:var(--txt3);line-height:1.4;margin-top:2px}
+.internal-label-wrap{margin-top:12px}
+
+/* ── PRIVACY NOTE — FIX 6 ── */
+.privacy{
+  background:var(--surf);border:1px solid var(--bdr);border-radius:10px;
+  padding:10px 13px;margin-bottom:12px;
+}
+.privacy-top{display:flex;flex-direction:row;align-items:flex-start;gap:7px}
+.privacy-icon{font-size:15px;flex-shrink:0}
+.privacy-body{font-size:12px;color:var(--txt2);line-height:1.5}
+.privacy-body strong{font-weight:500;color:var(--txt)}
+.privacy-link{
+  font-size:11px;color:var(--coral);font-weight:500;cursor:pointer;
+  display:block;margin-top:6px;margin-left:21px;
+}
+.privacy-full{
+  font-size:12px;color:var(--txt2);line-height:1.5;
+  margin-top:7px;margin-left:21px;
+  padding-top:7px;border-top:1px solid var(--bdr);
+}
+
+/* ── RECORDING EXCLUSIONS — FIX 7 ── */
+.excl-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:8px;margin-bottom:6px;
+}
+.excl-head-left{display:flex;flex-direction:row;align-items:center;gap:7px;flex-wrap:wrap}
+.excl-title{font-size:14px;font-weight:500;color:var(--txt)}
+.admin-badge{
+  background:var(--ambg);color:var(--amt);
+  border:0.5px solid var(--ambd);
+  font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
+  padding:2px 7px;border-radius:4px;
+}
+.excl-chevron{font-size:13px;color:var(--txt3);flex-shrink:0;margin-top:3px}
+.excl-desc{font-size:12px;color:var(--txt2);line-height:1.5;margin-bottom:12px}
+.excl-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.excl-card{
+  background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:10px 12px;
+}
+.excl-url{font-size:12px;font-weight:500;color:var(--txt);margin-bottom:3px;word-break:break-all;line-height:1.35}
+.excl-meta{font-size:11px;color:var(--txt3);margin-bottom:8px}
+.excl-footer{display:flex;align-items:center;justify-content:space-between}
+.excl-status{display:flex;align-items:center;gap:6px}
+.excl-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;
+}
+.excl-badge.g{background:var(--gbg);color:var(--gt)}
+.excl-badge.r{background:var(--rbg);color:var(--rt)}
+.excl-badge-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+.excl-badge.g .excl-badge-dot{background:var(--gd)}
+.excl-badge.r .excl-badge-dot{background:var(--rd)}
+.excl-actions{display:flex;gap:6px}
+.excl-btn{background:none;border:none;font-size:13px;color:var(--txt3);cursor:pointer;padding:2px 4px}
+.add-btn{
+  font-size:12px;color:var(--coral);background:none;border:none;
+  font-weight:500;text-align:right;width:100%;display:block;
+  margin-bottom:14px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.skip-wrap{padding-top:12px;border-top:1px solid var(--bdr)}
+.skip-title{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:5px}
+.skip-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.skip-text{font-size:12px;color:var(--txt2);line-height:1.4;flex:1}
+
+/* ── CONTROLS PANEL ── */
+.controls{
+  background:#fff;border-radius:16px;padding:20px;
+  width:280px;
+  box-shadow:0 4px 24px rgba(0,0,0,.1);
+  position:sticky;top:32px;height:fit-content;
+}
+.ctrl-heading{
+  font-size:13px;font-weight:600;color:var(--oxford);
+  padding-bottom:10px;border-bottom:1px solid var(--bdr);
+  margin-bottom:14px;
+}
+.ctrl-group{margin-bottom:14px}
+.ctrl-label{
+  font-size:10px;text-transform:uppercase;font-weight:600;
+  color:var(--txt3);letter-spacing:.07em;margin-bottom:6px;
+}
+.ctrl-btns{display:flex;flex-direction:row;gap:5px;flex-wrap:wrap}
+.ctrl-btn{
+  border:1px solid var(--bdr);background:#fff;color:var(--txt2);
+  font-size:11px;font-weight:500;padding:5px 12px;border-radius:20px;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:background .1s,color .1s,border-color .1s;
+}
+.ctrl-btn.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.ctrl-notes{
+  font-size:11px;color:var(--txt3);line-height:1.5;
+  padding-top:12px;border-top:1px solid var(--bdr);
+  margin-top:2px;
+}
+.ctrl-notes p{margin-bottom:6px;font-weight:600;color:var(--oxford);font-size:11px}
+.ctrl-notes li{margin-left:14px;margin-bottom:3px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LEFT: PHONE SHELL
+══════════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="phone">
+
+    <!-- Notch -->
+    <div class="notch-bar"><div class="notch-pill"></div></div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title">Settings</div>
+      <div class="page-sub">Control what Zime records, where your insights go, and who can change what.</div>
+    </div>
+
+    <!-- Tab Bar — FIX 1 -->
+    <div class="tabbar-wrap">
+      <div class="tabbar">
+        <div class="tab active"><span class="tab-dot g"></span>Recording Setup</div>
+        <div class="tab">Recording Platforms</div>
+        <div class="tab"><span class="tab-dot r"></span>Insight Delivery</div>
+        <div class="tab"><span class="tab-dot r"></span>CRM Setup</div>
+        <div class="tab">Account Settings</div>
+      </div>
+      <div class="tabbar-fade"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- ── CALENDAR CARD ── -->
+      <div class="card">
+        <div class="card-inner">
+
+          <!-- Disconnected state — FIX 2 -->
+          <div id="cal-disc">
+            <div class="cal-disc-row1">
+              <div class="cal-logo-tile">G</div>
+              <div>
+                <div class="cal-disc-text-title">Connect Google Calendar</div>
+                <div class="cal-disc-text-sub">Your workspace uses Google Calendar. Zime will auto-sync meetings and join them at the right time.</div>
+              </div>
+            </div>
+            <button class="btn-primary">Connect Google Calendar</button>
+          </div>
+
+          <!-- Connected state — FIX 3 -->
+          <div id="cal-conn" style="display:none">
+            <div class="cal-conn-head">
+              <div class="cal-conn-left">
+                <span class="cal-conn-title">Calendar</span>
+                <span class="badge g"><span class="badge-dot"></span>Connected</span>
+              </div>
+              <button class="btn-disconnect">Disconnect</button>
+            </div>
+            <div class="cal-email-row">
+              <span>🔵</span>
+              <span>alex.johnson@example.com</span>
+              <span class="cal-email-sync">· Last synced 18:59</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- /calendar card -->
+
+      <!-- ── CALL RECORDING CARD — FIX 4 + FIX 5 ── -->
+      <div class="card" id="rec-card">
+        <div class="card-inner">
+
+          <!-- Inline lock — FIX 4 -->
+          <div class="inline-lock" id="inline-lock">
+            <span>🔒</span>
+            <span>Connect your calendar to set this up.</span>
+          </div>
+
+          <!-- Card header — FIX 5 -->
+          <div class="rec-head">
+            <div class="rec-title-grp">
+              <span class="rec-title">Call Recording</span>
+              <span class="status-pill n" id="rec-pill">● Needs action</span>
+            </div>
+            <div class="rec-toggle-grp">
+              <div class="tog sm off" id="rec-tog"><div class="tog-knob"></div></div>
+              <span class="tog-label" id="rec-tog-label">Off</span>
+              <span class="chevron">∧</span>
+            </div>
+          </div>
+
+          <div class="rec-desc">Zime will join your meetings, send you a post-call summary after each one, and keep a complete record of every conversation in your Zime workspace.</div>
+
+          <!-- Warning bar -->
+          <div class="warn-bar" id="warn-bar" style="display:none">
+            Call recording is disabled. Enable it to capture meetings.
+          </div>
+
+          <!-- External calls -->
+          <div class="grp-label">External calls</div>
+
+          <div class="check-row">
+            <div class="chk-box checked">✓</div>
+            <div>
+              <div class="chk-text-title">External meetings (External host)</div>
+              <div class="chk-text-desc">Meetings hosted by others where you are a participant.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="chk-box checked">✓</div>
+            <div>
+              <div class="chk-text-title">External meetings (Internal host)</div>
+              <div class="chk-text-desc">Client or prospect calls you or your team organise and host.</div>
+            </div>
+          </div>
+
+          <!-- Internal calls -->
+          <div class="internal-label-wrap">
+            <div class="grp-label">Internal calls</div>
+          </div>
+          <div class="check-row" style="margin-bottom:0">
+            <div class="chk-box"></div>
+            <div>
+              <div class="chk-text-title">Internal meetings</div>
+              <div class="chk-text-desc">All meetings within your organisation.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- /call recording card -->
+
+      <!-- ── PRIVACY NOTE — FIX 6 ── -->
+      <div id="privacy-wrap" style="display:none">
+        <div class="privacy">
+          <div class="privacy-top">
+            <span class="privacy-icon">🛡</span>
+            <div class="privacy-body">
+              <strong>Your privacy matters.</strong> Zime joins as a notetaker, visible to all participants.
+            </div>
+          </div>
+          <span class="privacy-link" id="privacy-link" onclick="expandPrivacy()">How does this work? ›</span>
+          <div class="privacy-full" id="privacy-full" style="display:none">
+            You can remove Zime from any call at any time, directly from your upcoming meetings or from inside the call itself.
+          </div>
+        </div>
+      </div>
+      <!-- /privacy note -->
+
+      <!-- ── RECORDING EXCLUSIONS — FIX 7 ── -->
+      <div class="card">
+        <div class="card-inner">
+
+          <div class="excl-head">
+            <div class="excl-head-left">
+              <span class="excl-title">Recording Exclusions</span>
+              <span class="admin-badge">Managed by admin</span>
+            </div>
+            <span class="excl-chevron">∧</span>
+          </div>
+
+          <div class="excl-desc">Your admin controls which meetings Zime will never record. These rules apply across your whole workspace.</div>
+
+          <div class="excl-cards">
+
+            <!-- Rule 1 -->
+            <div class="excl-card">
+              <div class="excl-url">meet.google.com/any-edga-rmg</div>
+              <div class="excl-meta">Meeting link · Contains</div>
+              <div class="excl-footer">
+                <div class="excl-status">
+                  <div class="tog xs on"><div class="tog-knob"></div></div>
+                  <span class="excl-badge g"><span class="excl-badge-dot"></span>Active</span>
+                </div>
+                <div class="excl-actions">
+                  <button class="excl-btn">✎</button>
+                  <button class="excl-btn">🗑</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rule 2 -->
+            <div class="excl-card">
+              <div class="excl-url">meet.google.com/vmh-rpzi-jqm</div>
+              <div class="excl-meta">Meeting link · Contains</div>
+              <div class="excl-footer">
+                <div class="excl-status">
+                  <div class="tog xs on"><div class="tog-knob"></div></div>
+                  <span class="excl-badge g"><span class="excl-badge-dot"></span>Active</span>
+                </div>
+                <div class="excl-actions">
+                  <button class="excl-btn">✎</button>
+                  <button class="excl-btn">🗑</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rule 3 -->
+            <div class="excl-card">
+              <div class="excl-url">teams.microsoft.com/l/meetup-...</div>
+              <div class="excl-meta">Meeting link · Contains</div>
+              <div class="excl-footer">
+                <div class="excl-status">
+                  <div class="tog xs off"><div class="tog-knob"></div></div>
+                  <span class="excl-badge r"><span class="excl-badge-dot"></span>Inactive</span>
+                </div>
+                <div class="excl-actions">
+                  <button class="excl-btn">✎</button>
+                  <button class="excl-btn">🗑</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="add-btn">+ Add restriction</button>
+
+          <!-- Skip large meetings -->
+          <div class="skip-wrap">
+            <div class="skip-title">Skip large meetings</div>
+            <div class="skip-row">
+              <div class="skip-text">Don't record meetings with more than <strong>100</strong> attendees.</div>
+              <div class="tog xs off"><div class="tog-knob"></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- /recording exclusions -->
+
+      <!-- bottom padding -->
+      <div style="height:24px"></div>
+    </div><!-- /content -->
+  </div><!-- /phone -->
+</div><!-- /phone-wrap -->
+
+
+<!-- ══════════════════════════════════════════
+     RIGHT: CONTROLS PANEL
+══════════════════════════════════════════ -->
+<div class="controls">
+  <div class="ctrl-heading">Simulate states</div>
+
+  <!-- Calendar -->
+  <div class="ctrl-group">
+    <div class="ctrl-label">Calendar</div>
+    <div class="ctrl-btns">
+      <button class="ctrl-btn on" id="btn-cal-disc" onclick="setCal('disc',this)">Not connected</button>
+      <button class="ctrl-btn" id="btn-cal-conn" onclick="setCal('conn',this)">Connected</button>
+    </div>
+  </div>
+
+  <!-- Recording toggle -->
+  <div class="ctrl-group">
+    <div class="ctrl-label">Recording toggle</div>
+    <div class="ctrl-btns">
+      <button class="ctrl-btn" id="btn-rec-on" onclick="setRec(true,this)">On</button>
+      <button class="ctrl-btn on" id="btn-rec-off" onclick="setRec(false,this)">Off</button>
+    </div>
+  </div>
+
+  <!-- Privacy note -->
+  <div class="ctrl-group">
+    <div class="ctrl-label">Privacy note</div>
+    <div class="ctrl-btns">
+      <button class="ctrl-btn on" id="btn-priv-col" onclick="setPrivacy('collapsed',this)">Collapsed</button>
+      <button class="ctrl-btn" id="btn-priv-exp" onclick="setPrivacy('expanded',this)">Expanded</button>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="ctrl-notes">
+    <p>Fixes shown in this mockup:</p>
+    <ol>
+      <li>Tab bar — horizontal scroll, gradient fade signals more tabs</li>
+      <li>Page subtitle — rewritten for user clarity and confidence</li>
+      <li>Calendar card (disconnected) — compact left-aligned, not tall and centered</li>
+      <li>Calendar card (connected) — clean two-level hierarchy, no redundant description</li>
+      <li>Inline lock notice — replaces hover tooltip (hover does not work on touch)</li>
+      <li>Call Recording header — title, pill, toggle all on one line, never wraps</li>
+      <li>Privacy note — compact with expandable detail</li>
+      <li>Recording Exclusions table — card-per-row layout replaces chaotic 5-column table</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+let calState = 'disc';
+let recOn = false;
+
+function sw(btn) {
+  btn.parentElement.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function setCal(state, btn) {
+  calState = state;
+  sw(btn);
+  document.getElementById('cal-disc').style.display = state === 'disc' ? 'block' : 'none';
+  document.getElementById('cal-conn').style.display = state === 'conn' ? 'block' : 'none';
+  document.getElementById('privacy-wrap').style.display = state === 'conn' ? 'block' : 'none';
+  updateRec();
+}
+
+function setRec(on, btn) {
+  recOn = on;
+  sw(btn);
+  updateRec();
+}
+
+function updateRec() {
+  const conn = calState === 'conn';
+  const card = document.getElementById('rec-card');
+  card.className = 'card' + (conn ? '' : ' dimmed');
+
+  document.getElementById('inline-lock').style.display = conn ? 'none' : 'flex';
+
+  const pill = document.getElementById('rec-pill');
+  const enabled = conn && recOn;
+  pill.className = 'status-pill ' + (enabled ? 'e' : 'n');
+  pill.textContent = enabled ? '● Enabled' : '● Needs action';
+
+  const tog = document.getElementById('rec-tog');
+  tog.className = 'tog sm ' + (recOn ? 'on' : 'off');
+  document.getElementById('rec-tog-label').textContent = recOn ? 'On' : 'Off';
+
+  const warnBar = document.getElementById('warn-bar');
+  warnBar.style.display = (!recOn && conn) ? 'block' : 'none';
+}
+
+function setPrivacy(state, btn) {
+  sw(btn);
+  document.getElementById('privacy-link').style.display = state === 'collapsed' ? 'block' : 'none';
+  document.getElementById('privacy-full').style.display = state === 'expanded' ? 'block' : 'none';
+}
+
+function expandPrivacy() {
+  document.getElementById('privacy-full').style.display = 'block';
+  document.getElementById('privacy-link').style.display = 'none';
+  // sync the control panel buttons
+  document.getElementById('btn-priv-col').classList.remove('on');
+  document.getElementById('btn-priv-exp').classList.add('on');
+}
+
+// ── Initial state ──
+// Calendar: disconnected, Recording: off, Privacy: collapsed (hidden until connected)
+updateRec();
+</script>
+</body>
+</html>
